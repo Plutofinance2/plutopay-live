@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PlutoPay — Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060412;
+    color: #FDFAF4;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .logo { text-align: center; margin-bottom: 28px; }
+  .logo-mark {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .wordmark {
+    font-family: 'Cinzel', serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 5px;
+  }
+  .wordmark span { color: #C9A84C; }
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px; font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .sub { font-size: 14px; color: #7A6840; text-align: center; margin-bottom: 28px; }
+  label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 1.5px;
+    color: #FDFAF4;
+    display: block;
+    margin-bottom: 8px;
+  }
+  input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #FDFAF4;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  input:focus { border-color: #C9A84C; }
+  input::placeholder { color: rgba(122,104,64,0.6); }
+  .flag-row {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .flag-row:focus-within { border-color: #C9A84C; }
+  .flag-prefix {
+    padding: 14px 12px 14px 18px;
+    font-size: 15px;
+    color: #FDFAF4;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    white-space: nowrap;
+  }
+  .flag-row input {
+    border: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    background: transparent;
+    padding-left: 12px;
+  }
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #E8C97A, #C9A84C, #4F46E5);
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    color: #060412;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 32px rgba(201,168,76,0.4);
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .error-msg {
+    background: rgba(220,38,38,0.1);
+    border: 1px solid rgba(220,38,38,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #FCA5A5;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .success-msg {
+    background: rgba(22,163,74,0.1);
+    border: 1px solid rgba(22,163,74,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #86EFAC;
+    margin-bottom: 16px;
+    display: none;
+    text-align: center;
+  }
+  .link-row { text-align: center; font-size: 14px; color: #7A6840; margin-top: 8px; }
+  .link-row a {
+    color: #C9A84C;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #7A6840;
+    text-decoration: none;
+  }
+  .back-link:hover { color: #C9A84C; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="gG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8C97A"/>
+            <stop offset="100%" stop-color="#9A7030"/>
+          </linearGradient>
+          <linearGradient id="iG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8"/>
+            <stop offset="100%" stop-color="#3730A3"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="44" fill="#060412" stroke="url(#gG)" stroke-width="1"/>
+        <rect x="22" y="18" width="6.5" height="34" rx="3" fill="url(#gG)"/>
+        <path d="M28.5 18 Q46 18 46 28.5 Q46 39 28.5 39 L28.5 34 Q39 34 39 28.5 Q39 23 28.5 23 Z" fill="url(#gG)"/>
+        <rect x="40" y="34" width="6.5" height="34" rx="3" fill="url(#iG)"/>
+        <path d="M46.5 34 Q64 34 64 44.5 Q64 55 46.5 55 L46.5 50 Q57 50 57 44.5 Q57 39 46.5 39 Z" fill="url(#iG)"/>
+      </svg>
+    </div>
+    <div class="wordmark"><span>PLUTO</span>PAY</div>
+  </div>
+
+  <h2>Create Account</h2>
+  <p class="sub">Join PlutoPay — it takes 2 minutes</p>
+
+  <div class="error-msg" id="errorMsg"></div>
+  <div class="success-msg" id="successMsg"></div>
+
+  <label>FULL NAME</label>
+  <input type="text" id="fullName" placeholder="Ichie Big"/>
+
+  <label>PHONE NUMBER</label>
+  <div class="flag-row">
+    <span class="flag-prefix">🇳🇬 +234</span>
+    <input type="tel" id="phone" placeholder="803 000 0000" maxlength="10"/>
+  </div>
+
+  <label>EMAIL ADDRESS (OPTIONAL)</label>
+  <input type="email" id="email" placeholder="ichie@email.com"/>
+
+  <label>PASSWORD</label>
+  <input type="password" id="password" placeholder="Minimum 8 characters"/>
+
+  <button class="btn-primary" id="signupBtn" onclick="handleSignup()">
+    CREATE ACCOUNT
+  </button>
+
+  <div class="link-row">
+    Already have an account?
+    <a href="login.html">LOG IN</a>
+  </div>
+
+  <a href="index.html" class="back-link">‹ BACK TO HOME</a>
+</div>
+
+<script>
+  const API = "https://plutopay-backend-production.up.railway.app/api";
+
+  async function handleSignup() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('signupBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+
+    errorMsg.style.display   = 'none';
+    successMsg.style.display = 'none';
+
+    if (!fullName || !phone || !password) {
+      errorMsg.textContent   = 'Full name, phone number and password are required.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    if (password.length < 8) {
+      errorMsg.textContent   = 'Password must be at least 8 characters.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    const cleanPhone = phone.startsWith('0')
+      ? '234' + phone.slice(1)
+      : '234' + phone;
+
+    btn.disabled    = true;
+    btn.textContent = 'CREATING ACCOUNT...';
+
+    try {
+      const res = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: fullName,
+          phone:     cleanPhone,
+          email:     email || undefined,
+          password,
+        }),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem('plutopay_token', data.data.token);
+        successMsg.innerHTML = `
+          Account created successfully!<br/>
+          <strong>Account Number: ${data.data.user.account_number || 'Assigned'}</strong><br/>
+          Redirecting to your dashboard...
+        `;
+        successMsg.style.display = 'block';
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 2000);
+      } else {
+        errorMsg.textContent   = data.message || 'Registration failed.';
+        errorMsg.style.display = 'block';
+      }
+    } catch (err) {
+      errorMsg.textContent   = 'Connection error. Please try again.';
+      errorMsg.style.display = 'block';
+    } finally {
+      btn.disabled    = false;
+      btn.textContent = 'CREATE ACCOUNT';
+    }
+  }
+</script>
+</body>
+</html>

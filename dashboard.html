@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PlutoPay — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060412;
+    color: #FDFAF4;
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .card {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 500px;
+  }
+  .wordmark {
+    font-family: 'Cinzel', serif;
+    font-size: 24px; font-weight: 700;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+  }
+  .wordmark span { color: #C9A84C; }
+  .tagline { color: #7A6840; font-style: italic; letter-spacing: 3px; margin-bottom: 40px; }
+  .welcome {
+    font-family: 'Cinzel', serif;
+    font-size: 18px; letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .welcome span { color: #C9A84C; }
+  p { color: #7A6840; font-size: 16px; line-height: 1.7; margin-bottom: 32px; }
+  .download-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #E8C97A, #C9A84C, #4F46E5);
+    color: #060412;
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 3px;
+    padding: 16px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+  }
+  .download-btn:hover { box-shadow: 0 0 32px rgba(201,168,76,0.4); }
+  .logout {
+    display: block;
+    margin-top: 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 2px;
+    color: #7A6840;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  .logout:hover { color: #C9A84C; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="wordmark"><span>PLUTO</span>PAY</div>
+  <div class="tagline">Luxury · Finance · Freedom</div>
+
+  <div class="welcome">Welcome, <span id="userName">User</span> 👑</div>
+  <p>
+    Your PlutoPay account is active.<br/>
+    Download the mobile app to access all features including wallet funding, airtime, data, bill payments and more.
+  </p>
+
+  <a href="https://play.google.com/store" class="download-btn">
+    📱 Download Mobile App
+  </a>
+
+  <button class="logout" onclick="logout()">LOG OUT</button>
+</div>
+
+<script>
+  const API   = "https://plutopay-backend-production.up.railway.app/api";
+  const token = localStorage.getItem('plutopay_token');
+
+  if (!token) {
+    window.location.href = 'login.html';
+  }
+
+  // Load user profile
+  fetch(`${API}/auth/profile`, {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      const name = data.data.user.full_name.split(' ')[0];
+      document.getElementById('userName').textContent = name;
+    } else {
+      window.location.href = 'login.html';
+    }
+  })
+  .catch(() => {
+    window.location.href = 'login.html';
+  });
+
+  function logout() {
+    localStorage.removeItem('plutopay_token');
+    window.location.href = 'login.html';
+  }
+</script>
+</body>
+</html>
